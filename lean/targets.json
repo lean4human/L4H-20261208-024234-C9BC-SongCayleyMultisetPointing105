@@ -24,6 +24,30 @@
           "value": "统一的自然递归覆盖唯一较大字母的所有位置。指点系数精确给出各阶形式导数对重数的贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "If s < m + ℓ all s gaps survive. Otherwise, m = 0 forces the initial interval through gap s−ℓ+1 to the initial sentinel 0, and ℓ = 0 forces the interval from gap m through the terminal sentinel at s+1 to the prefix length. With m+ℓ=1 the permitted pointing order is zero. The empty chain has its single empty avoider, and an empty prefix has exactly one order-zero pointing and no positive-order pointings.",
+        "correspondence": {
+          "conclusion": "A natural family of equivalences with the positive-cut ordinal-product sum and empty summand, plus the counting and series formulas at all orders.",
+          "correspondence": "A nonempty avoider reduces by deleting the s least letters. For s≥m+ℓ, avoiding an occurrence that uses the least letter is equivalent to equality of gaps g_m and g_(s−ℓ+1); use the initial and terminal sentinels at the respective one-sided boundaries. Collapse the forced interval, then remove initial-gap marks from the resulting fixed-size multiset. The pointing order recovers their exact number. Expansion and reinsertion invert the map and preserve rank coordinates under all increasing relabelings.",
+          "definitions": "Finite chains are ranked by their increasing enumeration. Surjectivity gives the Cayley exact alphabet, strict monotonicity gives scattered positions, and preserving both forward comparisons and ties gives all order relations.",
+          "hypotheses": "All natural m and ℓ with 0 < m + ℓ, all finite totally ordered label sets, and all increasing bijections. A nonempty word uses a positive exact alphabet size and a cut s with 1 ≤ s ≤ n. Pointing order and coefficient degree are natural numbers.",
+          "reviewer": "site-review-d3W3JwHq4vQ1QOJrrL_JtR35eM1n-mYqqutItE2PBAQ",
+          "scope": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+          "source_statement": "Song's Problem 10.5 asks whether all recursive Cayley species for 1^m 2 1^ℓ can be expressed with multiset pointings, with the stated multiset counts and rational derivative expansion. The frozen manuscript gives the concrete uniform ordinal-product form."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The adapter uses D5.S3.Combinatorics.Permutation.Cayley.Song1015.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, then Mathlib multiset cardinality, iterated derivative coefficients and Vandermonde's identity.",
+        "domains": "All natural m and ℓ with 0 < m + ℓ, all finite totally ordered label sets, and all increasing bijections. A nonempty word uses a positive exact alphabet size and a cut s with 1 ≤ s ≤ n. Pointing order and coefficient degree are natural numbers.",
+        "evidence": {
+          "audit_sha256": "01c44eed0b27a728d6019e149d8899a675c40adb02a086d8ceb69a9e2bdb8acb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae45b6a17cb1e98fbc195c81e63e811ad130a49322d66abb3e1cc328098c21da"
+        },
+        "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+        "preparer": "site-publication-ba4ab9a64364d88b598d21f02ef2da83731007f3",
+        "reviewer": "site-review-d3W3JwHq4vQ1QOJrrL_JtR35eM1n-mYqqutItE2PBAQ",
+        "source_sha256": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8",
+        "target_digest": "33d88e768287488b85689a3b7758f70e06dcd0654749488bc80fdd908241951d"
+      },
       "source": {
         "authors": [
           "Sebastian Song"
@@ -34,7 +58,7 @@
         "revision": "ba4ab9a64364d88b598d21f02ef2da83731007f3",
         "sha256": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33d88e768287488b85689a3b7758f70e06dcd0654749488bc80fdd908241951d"
     }
   }

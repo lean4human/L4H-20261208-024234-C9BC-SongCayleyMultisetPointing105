@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the larger letter is first. At ℓ=0 it is last. The empty chain forces alphabet size 0.",
+      "clause": "range-and-avoidance",
+      "conclusion": "The Lean word and scattered-avoidance definitions implement the Cayley permutation and containment in Definitions 2.1–2.2.",
+      "definitions": "Fin n indexes positions in order, and a surjective word into Fin k uses exactly the ranks 0 through k−1. The only rank 1 in the pattern is at position m. Checking a forward pair for both strict comparison and equality determines its reversed comparison by trichotomy.",
+      "dependencies": "Mathlib finite orders and the increasing rank enumeration.",
+      "hypotheses": "m, ℓ are natural, with positive sum in the theorem. Finite linear orders are arbitrary.",
+      "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+      "quantifiers": "m, ℓ are natural, with positive sum in the theorem. Finite linear orders are arbitrary.",
+      "scope_and_credit": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If s < m + ℓ all s gaps survive. Otherwise, m = 0 forces the initial interval through gap s−ℓ+1 to the initial sentinel 0, and ℓ = 0 forces the interval from gap m through the terminal sentinel at s+1 to the prefix length. With m+ℓ=1 the permitted pointing order is zero. The empty chain has its single empty avoider, and an empty prefix has exactly one order-zero pointing and no positive-order pointings.",
+      "clause": "ordinal-decomposition",
+      "conclusion": "The ordinal product is exactly the dependent sum over cuts, then over exact prefix alphabet and pointing order.",
+      "definitions": "A positive cut s records the final E_s factor. The prefix uses n−s ranked positions and has an avoider and a multiset whose order is at most min(s,m+ℓ−1). PLift (n=0) gives the unique empty branch.",
+      "dependencies": "Song1015.rankedDecomposition uses a fixed minimum deletion fiber and the mutually inverse gap compression and expansion.",
+      "hypotheses": "The decomposition applies at every chain size with one fixed (m,ℓ) of positive sum.",
+      "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+      "quantifiers": "The decomposition applies at every chain size with one fixed (m,ℓ) of positive sum.",
+      "scope_and_credit": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inverse laws and naturality have the same quantified scope for m=0 and for ℓ=0. The r=1 case has only order-zero pointings.",
+      "clause": "natural-equivalence",
+      "conclusion": "Equiv supplies both inverse laws, and the equation of maps supplies naturality.",
+      "definitions": "The forward relabeling pulls word values back along the increasing bijection. The parts transport preserves ranks, the cut and the multiset.",
+      "dependencies": "The frozen target imports Mathlib only. The adapter uses D5.S3.Combinatorics.Permutation.Cayley.Song1015.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, then Mathlib multiset cardinality, iterated derivative coefficients and Vandermonde's identity.",
+      "hypotheses": "The same family works for every finite chain and commutes with every increasing bijection.",
+      "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+      "quantifiers": "The same family works for every finite chain and commutes with every increasing bijection.",
+      "scope_and_credit": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the empty multiset is unique for every p. For p=0<j the count is zero.",
+      "clause": "pointing-cardinality",
+      "conclusion": "The count is (p+j−1).choose j.",
+      "definitions": "The multiset is a subtype with cardinality j on the p distinctly ranked prefix labels.",
+      "dependencies": "The adapter transports Mathlib Sym.natCard_sym_eq_choose along the subtype equivalence.",
+      "hypotheses": "For every natural number p of available positions and every natural number j of multiset marks, the count includes both zero cases.",
+      "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+      "quantifiers": "For every natural number p of available positions and every natural number j of multiset marks, the count includes both zero cases.",
+      "scope_and_credit": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive j the summation term at i=0 vanishes since choose(j−1,j)=0. At j=0 the series is F.",
+      "clause": "formal-derivative-expansion",
+      "conclusion": "The degree-p multiplier for X^i F^(i) is the falling factorial p^(i). Dividing by i! gives choose(p,i), and Vandermonde sums to choose(p+j−1,j). This applies to exponentially normalized coefficients.",
+      "definitions": "The definition multiplies the p-th coefficient by the number of j-multisets. Powers of X and iterated derivative are formal operations over ℚ.",
+      "dependencies": "Mathlib derivative and Vandermonde identities, proved coefficientwise in the adapter.",
+      "hypotheses": "Every rational power series F and every pointing order, split into j=0 and positive j.",
+      "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+      "quantifiers": "Every rational power series F and every pointing order, split into j=0 and positive j.",
+      "scope_and_credit": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae45b6a17cb1e98fbc195c81e63e811ad130a49322d66abb3e1cc328098c21da",
+  "repository": "lean4human/L4H-20261208-024234-C9BC-SongCayleyMultisetPointing105",
+  "reviewer_operation": "site-review-d3W3JwHq4vQ1QOJrrL_JtR35eM1n-mYqqutItE2PBAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed v1 PDF, its order-two pointing construction and the entirety of Problem 10.5. The positive-sum scope of the frozen bilingual statement agrees with the source. The two directional comparison conditions are equivalent in a linear order by trichotomy and symmetry of equality. The ordinal factors are realized by the empty case or a positive cut and a pointed prefix. In the fixed proof, minimum deletion carries all occurrences with a higher repeated rank to the prefix. An occurrence using the minimum is available precisely when s≥m+ℓ and a kept position lies between g_m and g_(s−ℓ+1). This criterion specializes to the initial sentinel for m=0 and the terminal sentinel for ℓ=0. Compression and expansion are inverse on the constant gap interval, and padding with the prescribed number of initial gaps recovers the pointing data. Relabelings preserve ranks, so the equivalences are natural. The order-zero, empty-prefix and positive-pointing series formulas hold by multiset cardinality and coefficient arithmetic. Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+  "source_digest": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8",
+  "target_id": "proposition"
+}
