@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The pair (m, ℓ) ranges over m, ℓ ≥ 0 with m + ℓ > 0, including m = 0 or ℓ = 0. A word on a finite chain uses exactly the alphabet {1,…,k} for some k, with k = 0 for the empty word. Occurrences use strictly increasing positions and preserve inequalities and equalities of the letters. Series and formal derivatives are over ℚ. The Lean sum includes i = 0 with coefficient zero when j > 0.",
+      "id": "range-and-avoidance",
+      "lean_fragment": "/-- The pattern (1^m2,1^ℓ), using zero-based ranks. -/\ndef song1015Pattern (m l : ℕ) (i : Fin (m + l + 1)) : Fin 2 :=\n  if i.val = m then 1 else 0\n\n/-- A scattered occurrence preserves the strict comparisons and ties of the pattern. -/\ndef song1015Contains {a n k : ℕ} (pattern : Fin a → Fin 2) (word : Fin n → Fin k) : Prop :=\n  ∃ positions : Fin a → Fin n, StrictMono positions ∧\n    ∀ i j : Fin a, i < j →\n      ((word (positions i) < word (positions j) ↔ pattern i < pattern j) ∧\n       (word (positions i) = word (positions j) ↔ pattern i = pattern j))\n\nabbrev song1015RankedWord (n k : ℕ) :=\n  {word : Fin n → Fin k // Function.Surjective word}\n\ndef song1015RankedAvoider (m l n k : ℕ) :=\n  {word : song1015RankedWord n k // ¬ song1015Contains (song1015Pattern m l) word.val}\n\nnoncomputable def song1015Labels (U : Type u) [LinearOrder U] [Fintype U] :\n    Fin (Fintype.card U) ≃o U :=\n  Fintype.orderIsoFinOfCardEq U rfl\n\n/-- The avoiders on a finite chain, indexed by their exact alphabet size. -/\nnoncomputable def song1015Avoiders (m l : ℕ) (U : Type u) [LinearOrder U] [Fintype U] :=\n  Σ k : ℕ, {word : U → Fin k // Function.Surjective word ∧\n    ¬ song1015Contains (song1015Pattern m l) (word ∘ song1015Labels U)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F\\cong 1+\\sum_{s\\ge1}\\left(\\sum_{j=0}^{\\min(s,r-1)} F^{\\langle j\\rangle}\\right)\\odot E_s.\n$$\n\nHere $\\odot$ is the ordinal product. On a chain of size $n$, a summand with $s>0$ has a pointed avoider on the initial segment of size $n-s$ and the unique $E_s$-structure on the final segment of size $s$. The $1$ summand has a unique structure on the empty chain. The bijections must commute with all increasing relabelings.",
+      "id": "ordinal-decomposition",
+      "lean_fragment": "abbrev song1015Cut (n : ℕ) := {s : Fin (n + 1) // 0 < s.val}\n\nabbrev song1015Pointing (A : Type) (j : ℕ) := {M : Multiset A // M.card = j}\n\n/-- A positive final segment of size s records the insertion size. The initial segment\ncarries an avoider and a multiset of order at most min(s, m + l - 1). -/\nabbrev song1015RankedParts (m l n : ℕ) :=\n  PLift (n = 0) ⊕ Σ c : song1015Cut n, Σ k,\n    song1015RankedAvoider m l (n - c.val.val) k ×\n      (Σ j : Fin (min c.val.val (m + l - 1) + 1),\n        song1015Pointing (Fin (n - c.val.val)) j.val)\n\nabbrev song1015Parts (m l : ℕ) (U : Type u) [Fintype U] :=\n  song1015RankedParts m l (Fintype.card U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\odot$ is the ordinal product. On a chain of size $n$, a summand with $s>0$ has a pointed avoider on the initial segment of size $n-s$ and the unique $E_s$-structure on the final segment of size $s$. The $1$ summand has a unique structure on the empty chain. The bijections must commute with all increasing relabelings.",
+      "id": "natural-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ (m l : ℕ), 0 < m + l →\n    ∃ family : (U : Type u) → [LinearOrder U] → [Fintype U] →\n        song1015Avoiders m l U ≃ song1015Parts m l U,\n      ∀ (U V : Type u) [LinearOrder U] [LinearOrder V] [Fintype U] [Fintype V]\n        (e : U ≃o V) (word : song1015Avoiders m l U),\n        family V (song1015RelabelWord e word) = song1015RelabelParts e (family U word)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a chain $U$, $F^{\\langle j\\rangle}[U]=F[U]\\times\\operatorname{MSet}_j(U)$, where roots may repeat. A chain of size $p$ has $\\binom{p+j-1}{j}$ pointings of order $j$ and one empty pointing at order zero. With $F(x)$ the exponential generating series, the required derivative expansion is",
+      "id": "pointing-cardinality",
+      "lean_fragment": "  (∀ p j : ℕ, Nat.card (song1015Pointing (Fin p) j) = (p + j - 1).choose j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F^{\\langle 0\\rangle}(x)=F(x),\\qquad\nF^{\\langle j\\rangle}(x)=\\sum_{i=1}^j \\frac{\\binom{j-1}{j-i}}{i!}\\,x^i F^{(i)}(x)\\quad(j\\ge1).",
+      "id": "formal-derivative-expansion",
+      "lean_fragment": "  (∀ F : PowerSeries ℚ, song1015PointedSeries 0 F = F) ∧\n  (∀ (F : PowerSeries ℚ) (j : ℕ), 0 < j →\n    song1015PointedSeries j F =\n      ∑ i ∈ Finset.range (j + 1),\n        ((Nat.choose (j - 1) (j - i) : ℚ) / (i.factorial : ℚ)) •\n          (PowerSeries.X ^ i * PowerSeries.derivative^[i] F))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba4ab9a64364d88b598d21f02ef2da83731007f3",
+  "reading": {
+    "en": {
+      "contribution": "A natural ordinal-product recursion records the relevant gaps by a bounded multiset of prefix positions for every split of a positive sum. The derivative identity gives the formal-series effect of each pointing order.",
+      "credit": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "motivation": "Deleting the smallest letter preserves the avoider on the remaining ranks. The deletion loses positional data when several copies of the smallest letter lie in different gaps.",
+      "statement": "For every pair of nonnegative integers $m,\\ell$ with $r=m+\\ell\\ge1$, let $F=\\operatorname{Cay}(1^m2\\,1^\\ell)$ be the linear species of Cayley permutations avoiding this scattered pattern. Do multiset pointings suffice to express the recursion of $F$? Prove or refute the following uniform form.\n\n$$\nF\\cong 1+\\sum_{s\\ge1}\\left(\\sum_{j=0}^{\\min(s,r-1)} F^{\\langle j\\rangle}\\right)\\odot E_s.\n$$\n\nHere $\\odot$ is the ordinal product. On a chain of size $n$, a summand with $s>0$ has a pointed avoider on the initial segment of size $n-s$ and the unique $E_s$-structure on the final segment of size $s$. The $1$ summand has a unique structure on the empty chain. The bijections must commute with all increasing relabelings.\n\nFor a chain $U$, $F^{\\langle j\\rangle}[U]=F[U]\\times\\operatorname{MSet}_j(U)$, where roots may repeat. A chain of size $p$ has $\\binom{p+j-1}{j}$ pointings of order $j$ and one empty pointing at order zero. With $F(x)$ the exponential generating series, the required derivative expansion is\n$$\nF^{\\langle 0\\rangle}(x)=F(x),\\qquad\nF^{\\langle j\\rangle}(x)=\\sum_{i=1}^j \\frac{\\binom{j-1}{j-i}}{i!}\\,x^i F^{(i)}(x)\\quad(j\\ge1).\n$$",
+      "title": "Multiset pointings for Cayley avoiders of 1^m 2 1^ℓ (Song, Problem 10.5)"
+    },
+    "zh": {
+      "contribution": "对两指数之和为正的每种切分，自然序积递归用前缀位置的有界多重集记录间隙。导数恒等式刻画各阶指点对形式级数的作用。",
+      "credit": "Sebastian Song 在 arXiv:2612.04388v1 第 22 页提出第 10.5 题，命题 5.6 给出 1121 的序积方程，命题 6.2 给出 1112 的导数组合种方程，定理 8.3 与推论 8.5 给出长度四的等价。Burstein 与 Mansour 的定理 13 及推论 14 给出最小字母块限制与普通字计数，Cerbai、Claesson、Ernst 与 Golab 的引理 8.2 与命题 8.3 给出精确字母表转换。全族自然序积等价归功于固定版本的 TrureTuring 定理 Song1015.result，指点基数和形式导数恒等式由 Lean4Human 适配证明。",
+      "motivation": "删除最小字母后，按秩重标的剩余字仍是避免者。恢复原字需要记录最小字母在前缀中的间隙。",
+      "statement": "对任意非负整数 $m,\\ell$，设 $r=m+\\ell\\ge1$，令 $F=\\operatorname{Cay}(1^m2\\,1^\\ell)$ 为避免这一散布模式的凯莱排列线性组合种。多重集指点是否足以表达 $F$ 的递归结构？请证明或否证下列统一形式。\n\n$$\nF\\cong 1+\\sum_{s\\ge1}\\left(\\sum_{j=0}^{\\min(s,r-1)} F^{\\langle j\\rangle}\\right)\\odot E_s.\n$$\n\n这里 $\\odot$ 为序积。在大小为 $n$ 的有限链上，$s>0$ 的一项由大小为 $n-s$ 的初段上的带指点避免者和大小为 $s$ 的末段上唯一的 $E_s$ 结构组成。常数项 $1$ 在空链上恰有一个结构。双射须与所有保序重标记交换。\n\n在有限链 $U$ 上，$F^{\\langle j\\rangle}[U]=F[U]\\times\\operatorname{MSet}_j(U)$，所选位置允许重复。大小为 $p$ 的链上，$j$ 阶指点数为 $\\binom{p+j-1}{j}$，零阶恰有一个空指点。以 $F(x)$ 表示指数生成级数，所需导数展开为\n$$\nF^{\\langle 0\\rangle}(x)=F(x),\\qquad\nF^{\\langle j\\rangle}(x)=\\sum_{i=1}^j \\frac{\\binom{j-1}{j-i}}{i!}\\,x^i F^{(i)}(x)\\quad(j\\ge1).\n$$",
+      "title": "避免模式 1^m 2 1^ℓ 的凯莱排列的多重集指点（Song 第 10.5 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024234-C9BC-SongCayleyMultisetPointing105",
+  "review_scope": {
+    "boundary_cases": "If s < m + ℓ all s gaps survive. Otherwise, m = 0 forces the initial interval through gap s−ℓ+1 to the initial sentinel 0, and ℓ = 0 forces the interval from gap m through the terminal sentinel at s+1 to the prefix length. With m+ℓ=1 the permitted pointing order is zero. The empty chain has its single empty avoider, and an empty prefix has exactly one order-zero pointing and no positive-order pointings.",
+    "correspondence": {
+      "conclusion": "A natural family of equivalences with the positive-cut ordinal-product sum and empty summand, plus the counting and series formulas at all orders.",
+      "correspondence": "A nonempty avoider reduces by deleting the s least letters. For s≥m+ℓ, avoiding an occurrence that uses the least letter is equivalent to equality of gaps g_m and g_(s−ℓ+1); use the initial and terminal sentinels at the respective one-sided boundaries. Collapse the forced interval, then remove initial-gap marks from the resulting fixed-size multiset. The pointing order recovers their exact number. Expansion and reinsertion invert the map and preserve rank coordinates under all increasing relabelings.",
+      "definitions": "Finite chains are ranked by their increasing enumeration. Surjectivity gives the Cayley exact alphabet, strict monotonicity gives scattered positions, and preserving both forward comparisons and ties gives all order relations.",
+      "hypotheses": "All natural m and ℓ with 0 < m + ℓ, all finite totally ordered label sets, and all increasing bijections. A nonempty word uses a positive exact alphabet size and a cut s with 1 ≤ s ≤ n. Pointing order and coefficient degree are natural numbers.",
+      "reviewer": "site-review-d3W3JwHq4vQ1QOJrrL_JtR35eM1n-mYqqutItE2PBAQ",
+      "scope": "Sebastian Song posed Problem 10.5 in arXiv:2612.04388v1, §10.4, p. 22 (30 November 2026). His Proposition 5.6 gives the multiset-pointed ordinal equation for 1121. Proposition 6.2 gives the 1112 derivative species equation, and Theorem 8.3 and Corollary 8.5 give the length-four equivalences. Burstein and Mansour, §6.2, Theorem 13 and Corollary 14, give the forced minimum block and ordinary-word counts and equivalences. Cerbai, Claesson, Ernst and Golab, Lemma 8.2 and Proposition 8.3, give the ordinary-word to exact-alphabet Cayley conversion. The fixed TrureTuring Blueprint Theorem 1.1 and Song1015.result supply the uniform natural ordered-species decomposition, and the Lean4Human adapter proves the pointing cardinalities and formal-series identities.",
+      "source_statement": "Song's Problem 10.5 asks whether all recursive Cayley species for 1^m 2 1^ℓ can be expressed with multiset pointings, with the stated multiset counts and rational derivative expansion. The frozen manuscript gives the concrete uniform ordinal-product form."
+    },
+    "dependencies": "The frozen target imports Mathlib only. The adapter uses D5.S3.Combinatorics.Permutation.Cayley.Song1015.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, then Mathlib multiset cardinality, iterated derivative coefficients and Vandermonde's identity.",
+    "domains": "All natural m and ℓ with 0 < m + ℓ, all finite totally ordered label sets, and all increasing bijections. A nonempty word uses a positive exact alphabet size and a cut s with 1 ≤ s ≤ n. Pointing order and coefficient degree are natural numbers.",
+    "nonvacuity": "Every finite chain has an avoider, given by the empty word at size zero and the constant least-letter word at positive size. Each admissible species component has an inverse by Equiv.",
+    "preparer": "site-publication-ba4ab9a64364d88b598d21f02ef2da83731007f3",
+    "reviewer": "site-review-d3W3JwHq4vQ1QOJrrL_JtR35eM1n-mYqqutItE2PBAQ",
+    "source_sha256": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8",
+    "target_digest": "33d88e768287488b85689a3b7758f70e06dcd0654749488bc80fdd908241951d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sebastian Song"
+    ],
+    "locator": "arXiv:2612.04388v1, §10.4, Problem 10.5 and the following paragraph, p. 22.",
+    "path": "README.md",
+    "prior_credit": "Sebastian Song proposed the full-family species question and treated 1121 in Proposition 5.6. Alexander Burstein and Toufik Mansour gave the minimum-letter block constraint and ordinary-word counts in §6.2, Theorem 13 and Corollary 14. Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab gave the exact-alphabet conversion in Proposition 8.3. The trureturing Blueprint at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 credits its repository-derived Theorem 1.1 with the all-parameter natural decomposition, proved in Song1015.result. The Lean4Human adapter uses that theorem for species structure and Mathlib for the cardinality and series identities.",
+    "revision": "ba4ab9a64364d88b598d21f02ef2da83731007f3",
+    "sha256": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8"
+  },
+  "source_digest": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8",
+  "sources": {
+    "README.md": {
+      "sha256": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.EquivFin\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Sym.NatCard\nimport Mathlib.RingTheory.PowerSeries.Derivative\n\nopen scoped BigOperators\n\nuniverse u v\n\n/-- The pattern (1^m2,1^ℓ), using zero-based ranks. -/\ndef song1015Pattern (m l : ℕ) (i : Fin (m + l + 1)) : Fin 2 :=\n  if i.val = m then 1 else 0\n\n/-- A scattered occurrence preserves the strict comparisons and ties of the pattern. -/\ndef song1015Contains {a n k : ℕ} (pattern : Fin a → Fin 2) (word : Fin n → Fin k) : Prop :=\n  ∃ positions : Fin a → Fin n, StrictMono positions ∧\n    ∀ i j : Fin a, i < j →\n      ((word (positions i) < word (positions j) ↔ pattern i < pattern j) ∧\n       (word (positions i) = word (positions j) ↔ pattern i = pattern j))\n\nabbrev song1015RankedWord (n k : ℕ) :=\n  {word : Fin n → Fin k // Function.Surjective word}\n\ndef song1015RankedAvoider (m l n k : ℕ) :=\n  {word : song1015RankedWord n k // ¬ song1015Contains (song1015Pattern m l) word.val}\n\nnoncomputable def song1015Labels (U : Type u) [LinearOrder U] [Fintype U] :\n    Fin (Fintype.card U) ≃o U :=\n  Fintype.orderIsoFinOfCardEq U rfl\n\n/-- The avoiders on a finite chain, indexed by their exact alphabet size. -/\nnoncomputable def song1015Avoiders (m l : ℕ) (U : Type u) [LinearOrder U] [Fintype U] :=\n  Σ k : ℕ, {word : U → Fin k // Function.Surjective word ∧\n    ¬ song1015Contains (song1015Pattern m l) (word ∘ song1015Labels U)}\n\nabbrev song1015Cut (n : ℕ) := {s : Fin (n + 1) // 0 < s.val}\n\nabbrev song1015Pointing (A : Type) (j : ℕ) := {M : Multiset A // M.card = j}\n\n/-- A positive final segment of size s records the insertion size. The initial segment\ncarries an avoider and a multiset of order at most min(s, m + l - 1). -/\nabbrev song1015RankedParts (m l n : ℕ) :=\n  PLift (n = 0) ⊕ Σ c : song1015Cut n, Σ k,\n    song1015RankedAvoider m l (n - c.val.val) k ×\n      (Σ j : Fin (min c.val.val (m + l - 1) + 1),\n        song1015Pointing (Fin (n - c.val.val)) j.val)\n\nabbrev song1015Parts (m l : ℕ) (U : Type u) [Fintype U] :=\n  song1015RankedParts m l (Fintype.card U)\n\n/-- Relabel a word by composing with the inverse of an increasing bijection. -/\nnoncomputable def song1015RelabelWord {m l : ℕ} {U : Type u} {V : Type v}\n    [LinearOrder U] [LinearOrder V] [Fintype U] [Fintype V]\n    (e : U ≃o V) (word : song1015Avoiders m l U) : song1015Avoiders m l V := by\n  refine ⟨word.1, word.2.val ∘ e.symm, word.2.prop.1.comp e.symm.surjective, ?_⟩\n  intro h\n  apply word.2.prop.2\n  let c := Fin.castOrderIso (Fintype.card_congr e.toEquiv)\n  have hlabels : c.trans (song1015Labels V) = (song1015Labels U).trans e :=\n    Subsingleton.elim _ _\n  obtain ⟨f, hf, hpattern⟩ := h\n  have hword (i : Fin (Fintype.card V)) :\n      word.2.val (e.symm (song1015Labels V i)) =\n        word.2.val (song1015Labels U (c.symm i)) := by\n    have hlabel := congrArg (fun iso : Fin (Fintype.card U) ≃o V => iso (c.symm i)) hlabels\n    change song1015Labels V (c (c.symm i)) = e (song1015Labels U (c.symm i)) at hlabel\n    rw [OrderIso.apply_symm_apply] at hlabel\n    rw [hlabel, OrderIso.symm_apply_apply]\n  refine ⟨c.symm ∘ f, c.symm.strictMono.comp hf, ?_⟩\n  simpa only [Function.comp_apply, hword] using hpattern\n\n/-- Transport preserves rank coordinates, including the cut and multiset of prefix positions. -/\ndef song1015RelabelParts {m l : ℕ} {U : Type u} {V : Type v}\n    [LinearOrder U] [LinearOrder V] [Fintype U] [Fintype V]\n    (e : U ≃o V) (parts : song1015Parts m l U) : song1015Parts m l V :=\n  cast (congrArg (song1015RankedParts m l) (Fintype.card_congr e.toEquiv)) parts\n\n/-- Multiset pointing multiplies each coefficient by the number of pointings in its degree. -/\nnoncomputable def song1015PointedSeries (j : ℕ) (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun p =>\n    (Nat.card (song1015Pointing (Fin p) j) : ℚ) * PowerSeries.coeff p F\n\ndef wishpool_target_prop : Prop :=\n  (∀ (m l : ℕ), 0 < m + l →\n    ∃ family : (U : Type u) → [LinearOrder U] → [Fintype U] →\n        song1015Avoiders m l U ≃ song1015Parts m l U,\n      ∀ (U V : Type u) [LinearOrder U] [LinearOrder V] [Fintype U] [Fintype V]\n        (e : U ≃o V) (word : song1015Avoiders m l U),\n        family V (song1015RelabelWord e word) = song1015RelabelParts e (family U word)) ∧\n  (∀ p j : ℕ, Nat.card (song1015Pointing (Fin p) j) = (p + j - 1).choose j) ∧\n  (∀ F : PowerSeries ℚ, song1015PointedSeries 0 F = F) ∧\n  (∀ (F : PowerSeries ℚ) (j : ℕ), 0 < j →\n    song1015PointedSeries j F =\n      ∑ i ∈ Finset.range (j + 1),\n        ((Nat.choose (j - 1) (j - i) : ℚ) / (i.factorial : ℚ)) •\n          (PowerSeries.X ^ i * PowerSeries.derivative^[i] F))\n",
+    "state": "preparing",
+    "target_digest": "33d88e768287488b85689a3b7758f70e06dcd0654749488bc80fdd908241951d"
+  },
+  "target_id": "proposition"
+}
