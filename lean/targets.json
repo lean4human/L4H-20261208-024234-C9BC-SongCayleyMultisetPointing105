@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024234-C9BC-SongCayleyMultisetPointing105",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of nonnegative integers $m,\\ell$ with $r=m+\\ell\\ge1$, let $F=\\operatorname{Cay}(1^m2\\,1^\\ell)$ be the linear species of Cayley permutations avoiding this scattered pattern. Do multiset pointings suffice to express the recursion of $F$? Prove or refute the following uniform form.\n\n$$\nF\\cong 1+\\sum_{s\\ge1}\\left(\\sum_{j=0}^{\\min(s,r-1)} F^{\\langle j\\rangle}\\right)\\odot E_s.\n$$\n\nHere $\\odot$ is the ordinal product. On a chain of size $n$, a summand with $s>0$ has a pointed avoider on the initial segment of size $n-s$ and the unique $E_s$-structure on the final segment of size $s$. The $1$ summand has a unique structure on the empty chain. The bijections must commute with all increasing relabelings.\n\nFor a chain $U$, $F^{\\langle j\\rangle}[U]=F[U]\\times\\operatorname{MSet}_j(U)$, where roots may repeat. A chain of size $p$ has $\\binom{p+j-1}{j}$ pointings of order $j$ and one empty pointing at order zero. With $F(x)$ the exponential generating series, the required derivative expansion is\n$$\nF^{\\langle 0\\rangle}(x)=F(x),\\qquad\nF^{\\langle j\\rangle}(x)=\\sum_{i=1}^j \\frac{\\binom{j-1}{j-i}}{i!}\\,x^i F^{(i)}(x)\\quad(j\\ge1).\n$$",
+          "title": "Multiset pointings for Cayley avoiders of 1^m 2 1^ℓ (Song, Problem 10.5)",
+          "value": "One natural recursion handles every placement of the single larger letter. The pointing coefficients identify exactly which formal derivatives encode the multiplicities."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $m,\\ell$，设 $r=m+\\ell\\ge1$，令 $F=\\operatorname{Cay}(1^m2\\,1^\\ell)$ 为避免这一散布模式的凯莱排列线性组合种。多重集指点是否足以表达 $F$ 的递归结构？请证明或否证下列统一形式。\n\n$$\nF\\cong 1+\\sum_{s\\ge1}\\left(\\sum_{j=0}^{\\min(s,r-1)} F^{\\langle j\\rangle}\\right)\\odot E_s.\n$$\n\n这里 $\\odot$ 为序积。在大小为 $n$ 的有限链上，$s>0$ 的一项由大小为 $n-s$ 的初段上的带指点避免者和大小为 $s$ 的末段上唯一的 $E_s$ 结构组成。常数项 $1$ 在空链上恰有一个结构。双射须与所有保序重标记交换。\n\n在有限链 $U$ 上，$F^{\\langle j\\rangle}[U]=F[U]\\times\\operatorname{MSet}_j(U)$，所选位置允许重复。大小为 $p$ 的链上，$j$ 阶指点数为 $\\binom{p+j-1}{j}$，零阶恰有一个空指点。以 $F(x)$ 表示指数生成级数，所需导数展开为\n$$\nF^{\\langle 0\\rangle}(x)=F(x),\\qquad\nF^{\\langle j\\rangle}(x)=\\sum_{i=1}^j \\frac{\\binom{j-1}{j-i}}{i!}\\,x^i F^{(i)}(x)\\quad(j\\ge1).\n$$",
+          "title": "避免模式 1^m 2 1^ℓ 的凯莱排列的多重集指点（Song 第 10.5 题）",
+          "value": "统一的自然递归覆盖唯一较大字母的所有位置。指点系数精确给出各阶形式导数对重数的贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sebastian Song"
+        ],
+        "locator": "arXiv:2612.04388v1, §10.4, Problem 10.5 and the following paragraph, p. 22.",
+        "path": "README.md",
+        "prior_credit": "Sebastian Song proposed the full-family species question and treated 1121 in Proposition 5.6. Alexander Burstein and Toufik Mansour gave the minimum-letter block constraint and ordinary-word counts in §6.2, Theorem 13 and Corollary 14. Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab gave the exact-alphabet conversion in Proposition 8.3. The trureturing Blueprint at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 credits its repository-derived Theorem 1.1 with the all-parameter natural decomposition, proved in Song1015.result. The Lean4Human adapter uses that theorem for species structure and Mathlib for the cardinality and series identities.",
+        "revision": "ba4ab9a64364d88b598d21f02ef2da83731007f3",
+        "sha256": "22acb71a490a2b4bf2c11ef4f680287e60ca89a6f2ea39c84b1885d460422ee8"
+      },
+      "state": "preparing",
+      "target_digest": "33d88e768287488b85689a3b7758f70e06dcd0654749488bc80fdd908241951d"
+    }
+  }
 }
